@@ -46,7 +46,11 @@ class FinderSync: FIFinderSync, NSMenuDelegate {
   }
 
   override var toolbarItemImage: NSImage {
-    return NSImage(named: "barIcon")!
+    // The source asset is 635pt wide; Finder Sync lays out the toolbar
+    // customization panel using the image's intrinsic size.
+    let image = NSImage(named: "barIcon") ?? NSImage(size: NSSize(width: 18, height: 18))
+    image.size = NSSize(width: 18, height: 18)
+    return image
   }
 
   override func menu(for menuKind: FIMenuKind) -> NSMenu {

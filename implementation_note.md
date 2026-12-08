@@ -3,7 +3,12 @@
 ## 本次改动
 
 - Bundle ID 从 `com.onmyway133.FinderGo` 改为 `com.fujohnwang.FinderGo`，Finder Sync 扩展同步改为 `com.fujohnwang.FinderGo.FinderSyncExtension`；`install.sh`、README 中相关路径/命令已同步。
-- 版本从 1.4 (build 1) 升到 1.5 (build 2)，主 app 与扩展的 Info.plist 保持一致。
+- 版本从 1.4 (build 1) 升到 1.5.4 (build 6)，主 app 与扩展的 Info.plist 保持一致。
+- Finder Sync 工具栏图标：使用 `assets/Rocket-Powered_Flying_Turtle.png`，裁掉透明留白后适配 18/36/54px（1x/2x/3x），代码里把 `toolbarItemImage` 逻辑尺寸固定为 18×18pt。
+- `AppIcon`：使用同一张 `Rocket-Powered_Flying_Turtle.png`（1254×1254，自带浅色圆角方块背景），裁掉透明留白后生成 10 个尺寸，让背景铺满标准图标区域，避免 macOS 27 在 Get Info / 工具栏里露出系统灰底。
+- `Images/Icon.png`（README 头图）同步为新图标。
+- `assets/` 目录是设计源文件（PNG/ICNS），没有打进 app bundle；是否提交到 git 由你决定。旧的 `findergogogo.png` / `FinderGo.icns` 已被新素材取代。
+- 换 bundle ID 后，Finder 的 `com.apple.finder` 工具栏配置（`NSToolbar Configuration Browser`）和 `FXSyncExtensionToolbarItemsAutomaticallyAdded` 里可能残留旧扩展 ID，导致 Customize Toolbar 继续使用旧缓存图标；需要把旧 ID 替换/清理。新用户不受影响。
 - `MACOSX_DEPLOYMENT_TARGET` 从 10.12 升到 12.0。原因：Xcode 27 支持的最低部署目标是 12.0，10.12 会直接构建失败。代价：不再支持 macOS 10.12–11.x。
 - Release 显式 `ARCHS = arm64 x86_64`、`ONLY_ACTIVE_ARCH = NO`，保证 universal；Debug 保留 `ONLY_ACTIVE_ARCH = YES` 以加快本地开发。
 - Release 开启 `ENABLE_HARDENED_RUNTIME = YES`（公证要求）。
