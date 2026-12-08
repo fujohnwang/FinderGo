@@ -11,11 +11,11 @@ Checkout https://indiegoodies.com/
 ## Description
 
 - A macOS app and Finder Sync Extension to open Terminal, iTerm, Hyper from Finder
-- Support macOS 10.12
+- Support macOS 12.0+
 
 ## How to install
 
-- Get the binary from https://github.com/onmyway133/FinderGo/releases
+- Build from source with `./release.sh` (creates a signed, notarized DMG in `build/`)
 
 ## How to use
 
@@ -34,9 +34,9 @@ Checkout https://indiegoodies.com/
 Run either of these to change your default terminal that FinderGo uses
 
 ```
-defaults write com.onmyway133.FinderGo terminal Terminal
-defaults write com.onmyway133.FinderGo terminal iTerm
-defaults write com.onmyway133.FinderGo terminal Hyper
+defaults write com.fujohnwang.FinderGo terminal Terminal
+defaults write com.fujohnwang.FinderGo terminal iTerm
+defaults write com.fujohnwang.FinderGo terminal Hyper
 ```
 
 #### How to change icon
@@ -58,10 +58,10 @@ defaults write com.onmyway133.FinderGo terminal Hyper
 
 #### How to use
 
-- Because of sandbox, we need to copy scripts from `FinderSyncExtension/Scripts` in project to `/Library/Application Scripts/com.onmyway133.FinderGo.FinderSyncExtension` by running 
+- Because of sandbox, we need to copy scripts from `FinderSyncExtension/Scripts` in project to `~/Library/Application Scripts/com.fujohnwang.FinderGo.FinderSyncExtension` by running 
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/onmyway133/FinderGo/master/install.sh | sh
+./install.sh
 ```
 
 - Check for `System Preferences` -> `Extensions` -> `Finder` to enable `FinderGo` if it is not enabled yet
